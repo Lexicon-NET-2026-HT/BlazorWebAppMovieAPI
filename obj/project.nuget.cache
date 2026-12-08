@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "dgSpecHash": "FxlHsLq7Q2E=",
+  "success": true,
+  "projectFilePath": "C:\\dev\\LEXICON .NET HT-26\\LÄRARE - GENOMGÅNGAR - KODDEMOS\\WEBAPI\\Övn. 3 - WebAPI\\BlazorWebAppMovieAPI\\BlazorWebAppMovieAPI.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\MichaelSvensson\\.nuget\\packages\\microsoft.aspnetcore.app.internal.assets\\10.0.13\\microsoft.aspnetcore.app.internal.assets.10.0.13.nupkg.sha512"
+  ],
+  "logs": []
+}

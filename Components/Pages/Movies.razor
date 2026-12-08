@@ -1,0 +1,70 @@
+﻿@page "/movies"
+<!-- This is a Razor component for the Movies page in a Blazor application. -->
+<!-- specifies the route for this component, --> 
+<!-- which is "/movies". -->
+
+@using BlazorWebAppMovieAPI.Models
+@using BlazorWebAppMovieAPI.Services
+@inject MovieApiService MovieApi
+
+<PageTitle>Filmer</PageTitle>
+<h1>Filmer</h1>
+
+@if (isLoading)
+{
+    <p>Laddar filmer ...</p>
+}
+else if (errorMessage is not null)
+{
+    <p class="text-danger">@errorMessage</p>
+}
+else
+{
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Titel</th>
+                <th>År</th>
+                <th>Genre</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var movie in movies)
+            {
+                <tr>
+                    <td>@movie.Title</td>
+                    <td>@movie.Year</td>
+                    <td>@movie.Genre</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+@code {
+    // Filmerna som hämtas från MovieAPI.
+    private List<MovieDto> movies = new();
+
+    // Visar laddningstillstånd medan anropet pågår.
+    private bool isLoading = true;
+
+    // Innehåller ett felmeddelande om API-anropet misslyckas.
+    private string? errorMessage;
+
+    // OnInitializedAsync körs när komponenten initieras.
+    protected override async Task OnInitializedAsync()
+    {
+        try
+        {
+            movies = await MovieApi.GetMoviesAsync();
+        }
+        catch (HttpRequestException)
+        {
+            errorMessage = "Kunde inte hämta filmerna. Är MovieAPI igång?";
+        }
+        finally
+        {
+            isLoading = false;
+        }
+    }
+}
